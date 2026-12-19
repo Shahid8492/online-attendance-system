@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Attendance System</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Online Attendance System</h1>
+    <div id="userBar" class="hidden">
+      <span id="userInfo"></span>
+      <button id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login -->
+    <section id="loginSection" class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label>Username <input id="loginUsername" required autocomplete="username" /></label>
+        <label>Password <input id="loginPassword" type="password" required autocomplete="current-password" /></label>
+        <button type="submit">Login</button>
+      </form>
+      <p class="hint">Demo teacher: <b>teacher / teacher123</b><br />
+         Demo student: <b>student1 / student123</b></p>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <!-- Teacher dashboard -->
+    <section id="teacherSection" class="hidden">
+      <div class="card">
+        <h2>Add Student</h2>
+        <form id="addStudentForm" class="grid">
+          <label>Name <input id="newName" required /></label>
+          <label>Roll Number <input id="newRoll" required /></label>
+          <label>Username <input id="newUsername" required /></label>
+          <label>Password <input id="newPassword" type="password" required /></label>
+          <button type="submit">Add Student</button>
+        </form>
+        <p id="addStudentMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>Mark Attendance</h2>
+        <label>Date <input id="attendanceDate" type="date" /></label>
+        <button id="loadStudentsBtn" type="button">Load Students</button>
+        <table id="markTable" class="hidden">
+          <thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="saveAttendanceBtn" type="button" class="hidden">Save Attendance</button>
+        <p id="markMsg" class="msg"></p>
+      </div>
+
+      <div class="card">
+        <h2>View Attendance Records</h2>
+        <label>Date <input id="viewDate" type="date" /></label>
+        <button id="viewBtn" type="button">View Records</button>
+        <table id="viewTable" class="hidden">
+          <thead><tr><th>Student ID</th><th>Name</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="viewMsg" class="msg"></p>
+      </div>
+    </section>
+
+    <!-- Student dashboard -->
+    <section id="studentSection" class="hidden">
+      <div class="card">
+        <h2>My Attendance</h2>
+        <p id="mySummary"></p>
+        <table id="myTable">
+          <thead><tr><th>Date</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
